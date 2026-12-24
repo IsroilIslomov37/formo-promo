@@ -20,16 +20,18 @@ function kit3d(canvas){
   const tex = (unit, src) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, unit === 1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src); gl.generateMipmap(gl.TEXTURE_2D);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); for (const a of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, a, gl.CLAMP_TO_EDGE); if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 8); return t; };
   gl.enable(gl.DEPTH_TEST); let ink = tex(1, new ImageData(1, 1));
-  const bytes = async b => new DataView(await new Response(new Blob([Uint8Array.from(atob(b), c => c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  const raw = b => { const s = atob(b), u = new Uint8Array(s.length); for (let i = 0; i < u.length; i++) u[i] = s.charCodeAt(i); return new Blob([u], {type:'image/webp'}); };
+  const bytes = async b => new DataView(await new Response(raw(b).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
   return {
     async load(key){
       const [m, mesh, b64] = await new Promise((ok, no) => { wait3d[key] = ok; const s = document.createElement('script'); s.src = `kits/3d/${key.replace('/','_')}.js`; s.fetchPriority = 'high'; s.onerror = no; s.onload = () => s.remove(); document.head.append(s); });
-      const im = new Image(); im.src = 'data:image/webp;base64,' + b64; const [d] = await Promise.all([bytes(mesh), im.decode()]), {n, t} = m, pos = new Float32Array(n*3), nor = new Float32Array(n*3), idx = new Uint16Array(t); let o = 0;
+      const [d, im] = await Promise.all([bytes(mesh), createImageBitmap(raw(b64), {premultiplyAlpha:'none', colorSpaceConversion:'none'})]), {n, t} = m, pos = new Float32Array(n*3), nor = new Float32Array(n*3), idx = new Uint16Array(t); let o = 0;
       for (let q = 0; q < 3; q++) for (let i = 0, a = 0; i < n; i++, o += 2) pos[i*3+q] = (a += d.getInt16(o, true))/64;
       const w = new Uint8Array(n*4); for (let q = 0; q < 4; q++) for (let i = 0; i < n; i++) w[i*4+q] = d.getUint8(o++);
       const g = new Uint8Array(n*4); for (let q = 0; q < 3; q++) for (let i = 0; i < n; i++) g[i*4+q] = d.getUint8(o++); // поправка цвета боков
       for (let i = 0, a = 0; i < t; i++, o += 2) idx[i] = a = (a + d.getInt16(o, true)) & 65535;
-      for (let i = 0; i < t; i += 3){ const [a,b,c] = [idx[i]*3, idx[i+1]*3, idx[i+2]*3], e = [0,1,2].map(k => pos[b+k]-pos[a+k]), f = [0,1,2].map(k => pos[c+k]-pos[a+k]); for (let k = 0; k < 3; k++){ const v = e[(k+1)%3]*f[(k+2)%3] - e[(k+2)%3]*f[(k+1)%3]; nor[a+k] += v; nor[b+k] += v; nor[c+k] += v; } }
+      for (let i = 0; i < t; i += 3){ const a = idx[i]*3, b = idx[i+1]*3, c = idx[i+2]*3, ex = pos[b]-pos[a], ey = pos[b+1]-pos[a+1], ez = pos[b+2]-pos[a+2], fx = pos[c]-pos[a], fy = pos[c+1]-pos[a+1], fz = pos[c+2]-pos[a+2], x = ey*fz-ez*fy, y = ez*fx-ex*fz, z = ex*fy-ey*fx;
+        nor[a] += x; nor[a+1] += y; nor[a+2] += z; nor[b] += x; nor[b+1] += y; nor[b+2] += z; nor[c] += x; nor[c+1] += y; nor[c+2] += z; }
       const vao = gl.createVertexArray(), bufs = [], buf = () => bufs[bufs.push(gl.createBuffer())-1]; gl.bindVertexArray(vao); [[pos,3,gl.FLOAT,false],[nor,3,gl.FLOAT,false],[w,4,gl.UNSIGNED_BYTE,true],[g,4,gl.UNSIGNED_BYTE,true]].forEach(([a,s,ty,nz], i) => { gl.bindBuffer(gl.ARRAY_BUFFER, buf()); gl.bufferData(gl.ARRAY_BUFFER, a, gl.STATIC_DRAW); gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, s, ty, nz, 0, 0); });
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, buf()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW); return {...m, vao, bufs, tex: tex(0, im)};
     },

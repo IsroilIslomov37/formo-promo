@@ -257,7 +257,7 @@ async function dress(turn){
   const left = 420 - (performance.now()-t0); if (!go) put(); else { if (left < 0) spinTo(turn); setTimeout(put, left < 0 ? 420 : left); } // подмена на самой быстрой части оборота
   setTimeout(() => { if (want === key && gl3) for (const d of [1, KITS.length-1]) load(keyOf((cur+d) % KITS.length)).catch(() => {}); }, 1500); // соседние заранее, но не в ущерб первому экрану
 }
-const wrap = a => ((a+180) % 360 + 360) % 360 - 180, spinTo = dir => { if (still) return; if (sp){ user += spin; spin = 0; } sp = {t0: performance.now(), dir, extra: goal === null ? -wrap(auto+user) : 0}; }; // оборот всегда заканчивается лицом
+const wrap = a => ((a+180) % 360 + 360) % 360 - 180, spinTo = dir => { if (still) return; if (sp){ user += spin; spin = 0; } sp = {t: 0, dir, extra: goal === null ? -wrap(auto+user) : 0}; }; // оборот всегда заканчивается лицом
 
 // ---------- выбор формы ----------
 const lum = h => { const [r,g,b] = [1,3,5].map(i => (parseInt(h.slice(i,i+2),16)/255)**2.2); return .2126*r + .7152*g + .0722*b; };
@@ -295,7 +295,7 @@ function frame(now){
   requestAnimationFrame(frame); const dt = Math.min(.05, (now-last)/1000); last = now; if (!seen || !A || (gl3 && !model)) return;
   const r = clamp(scrollY/B.top, 0, 1), phone = innerWidth <= 900, p = phone ? +(r > .5) : ease(r), long = model?.long, h = mix(A.h, B.h, p)*(long ? 1.13 : 1), w = h*(long ? 600/1322 : 720/1100);
   if (p < .001) goal = null; else goal ??= 180 + 360*Math.round((auto+user-170)/360); // едем ко второму экрану: ближайший поворот спиной
-  if (sp){ const t = (now-sp.t0)/1000; spin = t < 1 ? ease(t)*(360*sp.dir + sp.extra) : 0; if (t >= 1){ auto += sp.extra; sp = null; vel = 0; } }
+  if (sp){ const t = sp.t += Math.min(dt, .025); /* медленный кадр не превращается в рывок */ spin = t < 1 ? ease(t)*(360*sp.dir + sp.extra) : 0; if (t >= 1){ auto += sp.extra; sp = null; vel = 0; } }
   else if (goal === null){ auto += user; user = 0; if (drag === null && !still){ vel += (22-vel)*(1-Math.exp(-dt*1.1)); auto += vel*dt; } } // первый экран: сама плавно крутится
   else if (drag === null && now > idleAt && user){ const to = Math.round(user/360)*360; user += (to-user)*(1-Math.exp(-dt*3.5)); if (Math.abs(to-user) < .05) user = 0; } // второй: возвращается спиной
   const a = mix(auto, goal ?? auto, p) + user + spin + (still || drag !== null ? 0 : Math.sin(now/1700)*9*p);
