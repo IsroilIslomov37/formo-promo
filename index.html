@@ -252,12 +252,18 @@ const cache = new Map(), keyOf = i => `${KITS[i][0]}/${$('long').checked && LONG
 const load = key => { let p = cache.get(key); if (p) cache.delete(key); else (p = gl3.load(key)).catch(() => cache.delete(key)); cache.set(key, p); // сеть моргнула: в следующий раз пробуем снова
   for (const [k, q] of cache) { if (cache.size <= 8) break; if (k !== want && k !== key){ cache.delete(k); q.then(m => m !== model && gl3?.free(m), () => {}); } } return p; };
 async function dress(turn){
-  if (!gl3) return flat(); const key = want = keyOf(cur), t0 = performance.now(), go = model && !still && turn; if (go) spinTo(turn); let next; /* оборот начинается сразу, даже если форма ещё качается */ try { next = await load(key); } catch { return; } if (want !== key || !gl3) return; // пока грузилось, выбрали другую
+  if (!gl3) return flat(); bg?.abort(); const key = want = keyOf(cur), go = model && !still && turn; if (go){ spinTo(turn); sp.hold = true; } // крутим сразу, до загрузки
+  let next; try { next = await load(key); } catch { if (want === key && sp) sp.put = () => {}; return; } if (want !== key || !gl3) return; // пока грузилось, выбрали другую
   const put = () => { if (want !== key) return; model = next; model.long = key.endsWith('m'); paint(); measure(); };
-  const left = 420 - (performance.now()-t0); if (!go) put(); else { if (left < 0) spinTo(turn); setTimeout(put, left < 0 ? 420 : left); } // подмена на самой быстрой части оборота
-  setTimeout(() => { if (want === key && gl3) for (const d of [1, KITS.length-1]) load(keyOf((cur+d) % KITS.length)).catch(() => {}); }, 1500); // соседние заранее, но не в ущерб первому экрану
+  if (go && sp?.hold) sp.put = put; else put();
+  setTimeout(() => { if (want !== key || !gl3) return; for (const d of [1, KITS.length-1]) load(keyOf((cur+d) % KITS.length)).catch(() => {}); warm(); }, 1200); // соседние заранее, но не в ущерб первому экрану
 }
-const wrap = a => ((a+180) % 360 + 360) % 360 - 180, spinTo = dir => { if (still) return; if (sp){ user += spin; spin = 0; } sp = {t: 0, dir, extra: goal === null ? -wrap(auto+user) : 0}; }; // оборот всегда заканчивается лицом
+// остальные формы кладём в кэш браузера, чтобы выбор был мгновенным; при выборе формы фоновая загрузка уступает ей канал
+let bg = null; const warmed = new Set();
+function warm(){ if (location.protocol === 'file:' || navigator.connection?.saveData) return; const {signal} = bg = new AbortController(), n = KITS.length;
+  const near = [...Array(n).keys()].map(i => KITS[(cur + (i % 2 ? (i+1)/2 : n - i/2)) % n][0]), q = [...near.map(id => src(id,'t')), ...near.map(id => `kits/3d/${id}_h.js`), ...(innerWidth > 900 ? near.filter(id => LONG.has(id)).map(id => `kits/3d/${id}_m.js`) : [])].filter(u => !warmed.has(u)); // длинный рукав только на больших экранах: бережём трафик телефона
+  for (let i = 0; i < 4; i++) (async () => { while (q.length && !signal.aborted) try { const u = q.shift(); await (await fetch(u, {priority:'low', signal})).blob(); warmed.add(u); } catch { return; } })(); }
+const wrap = a => ((a+180) % 360 + 360) % 360 - 180, spinTo = dir => { if (still) return; if (sp){ user += spin; spin = 0; } sp = {t: 0, h: 0, dir, extra: goal === null ? -wrap(auto+user) : 0}; }; // оборот всегда заканчивается лицом
 
 // ---------- выбор формы ----------
 const lum = h => { const [r,g,b] = [1,3,5].map(i => (parseInt(h.slice(i,i+2),16)/255)**2.2); return .2126*r + .7152*g + .0722*b; };
@@ -266,7 +272,7 @@ function select(i, dir = 1){
   const st = root.style; st.setProperty('--c', c); st.setProperty('--g', g); st.setProperty('--on', lum(c) > .18 ? '#05070d' : '#fff');
   document.querySelectorAll('[data-name]').forEach(e => e.textContent = name); const w = name.split(' '); $('l1').textContent = w[0]; $('l2').textContent = w[1] || 'formasi';
   $('n').textContent = String(i+1).padStart(2,'0'); $('of').textContent = KITS.length; document.querySelector('.bar i').style.width = (i+1)/KITS.length*100 + '%';
-  const s = clamp(i-2, 0, KITS.length-5); document.querySelector('.thumbs').innerHTML = KITS.slice(s, s+5).map((k,j) => `<button type="button" data-i="${s+j}" aria-pressed="${s+j===i}" aria-label="${k[1]}"><img src="${src(k[0],'t')}" width="236" height="360" fetchpriority="low" alt=""></button>`).join('');
+  const s = clamp(i-2, 0, KITS.length-5); document.querySelector('.thumbs').innerHTML = KITS.slice(s, s+5).map((k,j) => `<button type="button" data-i="${s+j}" aria-pressed="${s+j===i}" aria-label="${k[1]}"><img src="${src(k[0],'t')}" width="236" height="360"${first ? ' fetchpriority="low"' : ''} alt=""></button>`).join('');
   document.querySelectorAll('.all button').forEach((b,j) => b.setAttribute('aria-pressed', j===i));
   $('long').disabled = !has; $('kit').setAttribute('aria-label', `${name} formasi`); $('va').src = src(id,'h0'); $('va').alt = `${name}, yozgi komplekt`;
   $('vb').src = src(has ? id : 'uz','m0'); $('vb').className = has ? '' : 'none'; $('vb').alt = has ? `${name}, qishki komplekt` : ''; $('has').textContent = has ? `${LONG.size} ta jamoada bor, ${name} ham` : `${LONG.size} ta jamoada bor, ${name} hali yo'q`;
@@ -295,7 +301,11 @@ function frame(now){
   requestAnimationFrame(frame); const dt = Math.min(.05, (now-last)/1000); last = now; if (!seen || !A || (gl3 && !model)) return;
   const r = clamp(scrollY/B.top, 0, 1), phone = innerWidth <= 900, p = phone ? +(r > .5) : ease(r), long = model?.long, h = mix(A.h, B.h, p)*(long ? 1.13 : 1), w = h*(long ? 600/1322 : 720/1100);
   if (p < .001) goal = null; else goal ??= 180 + 360*Math.round((auto+user-170)/360); // едем ко второму экрану: ближайший поворот спиной
-  if (sp){ const t = sp.t += Math.min(dt, .025); /* медленный кадр не превращается в рывок */ spin = t < 1 ? ease(t)*(360*sp.dir + sp.extra) : 0; if (t >= 1){ auto += sp.extra; sp = null; vel = 0; } }
+  if (sp){ const all = 360*sp.dir + sp.extra, step = Math.min(dt, .025); // медленный кадр не превращается в рывок
+    if (!sp.hold || sp.t < .42) sp.t += step; else { // самая быстрая часть оборота: здесь меняем форму, а если она ещё качается, крутим дальше
+      if (sp.put){ sp.put(); sp.put = null; sp.ok = true; if (!sp.h) sp.hold = false; }
+      if (sp.hold){ const n = Math.floor(Math.abs(sp.h)/360); sp.h += all*1.46*step; if (sp.ok && Math.floor(Math.abs(sp.h)/360) > n){ user += sp.h % 360; sp.h = 0; sp.hold = false; } } }
+    spin = sp.t < 1 ? ease(sp.t)*all + sp.h : 0; if (sp.t >= 1){ auto += sp.extra; sp = null; vel = 0; } }
   else if (goal === null){ auto += user; user = 0; if (drag === null && !still){ vel += (22-vel)*(1-Math.exp(-dt*1.1)); auto += vel*dt; } } // первый экран: сама плавно крутится
   else if (drag === null && now > idleAt && user){ const to = Math.round(user/360)*360; user += (to-user)*(1-Math.exp(-dt*3.5)); if (Math.abs(to-user) < .05) user = 0; } // второй: возвращается спиной
   const a = mix(auto, goal ?? auto, p) + user + spin + (still || drag !== null ? 0 : Math.sin(now/1700)*9*p);
@@ -303,9 +313,7 @@ function frame(now){
   if (!gl3) return; const d = Math.min(devicePixelRatio, 2), cw = Math.round(w*d), ch = Math.round(h*d); if (view.width !== cw || view.height !== ch){ view.width = cw; view.height = ch; } gl3.draw(model, a, long ? 440 : 275);
 }
 select(0); requestAnimationFrame(frame);
-// остальные формы заранее кладём в кэш браузера, чтобы выбор был мгновенным (длинный рукав только на больших экранах: телефону бережём трафик)
-if (gl3 && location.protocol !== 'file:' && !navigator.connection?.saveData) addEventListener('load', () => setTimeout(() => { const q = [...KITS.map(k => k[0] + '_h'), ...(innerWidth > 900 ? [...LONG].map(id => id + '_m') : [])];
-  for (let i = 0; i < 4; i++) (async () => { while (q.length) try { await (await fetch(`kits/3d/${q.shift()}.js`, {priority:'low'})).blob(); } catch { return; } })(); }, 1500));
+
 
 // появление блоков и активный пункт меню
 if (!still){ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ io.unobserve(e.target); e.target.classList.add('in'); } }), {rootMargin:'0px 0px -8% 0px'});
