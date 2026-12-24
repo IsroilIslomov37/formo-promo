@@ -1,4 +1,6 @@
 // 3D-форма: сетка и рисунок лежат в kits/3d/<команда>_<h|m>.js (обычные скрипты, чтобы страница открывалась и с диска, и с сайта)
+// из Узбекистана jsDelivr отдаёт их в 3–4 раза быстрее Vercel; хеш в адресе это коммит с моделями: пересобрали kits/3d, поменяйте его здесь и в preload в index.html
+const CDN3D = 'https://cdn.jsdelivr.net/gh/IsroilIslomov37/formo-promo@b33f34413a1a1acd9891899b9d3896a6a3ecc8e1/kits/3d/', src3d = key => (location.protocol === 'https:' ? CDN3D : 'kits/3d/') + key.replace('/','_') + '.js';
 const wait3d = {};
 function K3D(key, m, mesh, img){ wait3d[key]([m, mesh, img]); }
 function kit3d(canvas){
@@ -23,8 +25,9 @@ function kit3d(canvas){
   const raw = b => { const s = atob(b), u = new Uint8Array(s.length); for (let i = 0; i < u.length; i++) u[i] = s.charCodeAt(i); return new Blob([u], {type:'image/webp'}); };
   const bytes = async b => new DataView(await new Response(raw(b).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
   return {
-    async load(key){
-      const [m, mesh, b64] = await new Promise((ok, no) => { wait3d[key] = ok; const s = document.createElement('script'); s.src = `kits/3d/${key.replace('/','_')}.js`; s.fetchPriority = 'high'; s.onerror = no; s.onload = () => s.remove(); document.head.append(s); });
+    async load(key, urgent){
+      const get = url => new Promise((ok, no) => { wait3d[key] = ok; const s = document.createElement('script'); s.src = url; s.crossOrigin = location.protocol === 'https:' ? 'anonymous' : null; s.fetchPriority = urgent ? 'high' : 'low'; s.onerror = no; s.onload = () => s.remove(); document.head.append(s); });
+      const [m, mesh, b64] = await get(src3d(key)).catch(() => get('kits/3d/' + key.replace('/','_') + '.js')); // CDN недоступен: берём со своего сайта
       const [d, im] = await Promise.all([bytes(mesh), createImageBitmap(raw(b64), {premultiplyAlpha:'none', colorSpaceConversion:'none'})]), {n, t} = m, pos = new Float32Array(n*3), nor = new Float32Array(n*3), idx = new Uint16Array(t); let o = 0;
       for (let q = 0; q < 3; q++) for (let i = 0, a = 0; i < n; i++, o += 2) pos[i*3+q] = (a += d.getInt16(o, true))/64;
       const w = new Uint8Array(n*4); for (let q = 0; q < 4; q++) for (let i = 0; i < n; i++) w[i*4+q] = d.getUint8(o++);

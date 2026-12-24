@@ -24,7 +24,7 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preload" href="fonts/sofia-i.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="kits/3d/uz_h.js" as="script" fetchpriority="low">
+<link rel="preload" href="https://cdn.jsdelivr.net/gh/IsroilIslomov37/formo-promo@b33f34413a1a1acd9891899b9d3896a6a3ecc8e1/kits/3d/uz_h.js" as="script" crossorigin fetchpriority="low">
 <style>
 @font-face{font-family:Sofia;font-style:italic;font-weight:900;font-display:swap;src:url(fonts/sofia-i.woff2) format("woff2")}
 @font-face{font-family:Sofia;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/sofia.woff2) format("woff2")}
@@ -249,7 +249,7 @@ const kit = $('kit'), view = document.createElement('canvas'); let gl3 = null; t
 const flat = () => { gl3 = null; const im = new Image(); im.src = src(KITS[cur][0], 'h0'); im.alt = ''; kit.replaceChildren(im); }; // нет WebGL: обычное фото
 view.addEventListener('webglcontextlost', flat); if (gl3) kit.append(view);
 const cache = new Map(), keyOf = i => `${KITS[i][0]}/${$('long').checked && LONG.has(KITS[i][0]) ? 'm' : 'h'}`;
-const load = key => { let p = cache.get(key); if (p) cache.delete(key); else (p = gl3.load(key)).catch(() => cache.delete(key)); cache.set(key, p); // сеть моргнула: в следующий раз пробуем снова
+const load = key => { let p = cache.get(key); if (p) cache.delete(key); else (p = gl3.load(key, key === want)).catch(() => cache.delete(key)); cache.set(key, p); // сеть моргнула: в следующий раз пробуем снова
   for (const [k, q] of cache) { if (cache.size <= 8) break; if (k !== want && k !== key){ cache.delete(k); q.then(m => m !== model && gl3?.free(m), () => {}); } } return p; };
 async function dress(turn){
   if (!gl3) return flat(); bg?.abort(); const key = want = keyOf(cur), go = model && !still && turn; if (go){ spinTo(turn); sp.hold = true; } // крутим сразу, до загрузки
@@ -261,7 +261,7 @@ async function dress(turn){
 // остальные формы кладём в кэш браузера, чтобы выбор был мгновенным; при выборе формы фоновая загрузка уступает ей канал
 let bg = null; const warmed = new Set();
 function warm(){ if (location.protocol === 'file:' || navigator.connection?.saveData) return; const {signal} = bg = new AbortController(), n = KITS.length;
-  const near = [...Array(n).keys()].map(i => KITS[(cur + (i % 2 ? (i+1)/2 : n - i/2)) % n][0]), q = [...near.map(id => src(id,'t')), ...near.map(id => `kits/3d/${id}_h.js`), ...(innerWidth > 900 ? near.filter(id => LONG.has(id)).map(id => `kits/3d/${id}_m.js`) : [])].filter(u => !warmed.has(u)); // длинный рукав только на больших экранах: бережём трафик телефона
+  const near = [...Array(n).keys()].map(i => KITS[(cur + (i % 2 ? (i+1)/2 : n - i/2)) % n][0]), q = [...near.map(id => src(id,'t')), ...near.map(id => src3d(id + '/h')), ...(innerWidth > 900 ? near.filter(id => LONG.has(id)).map(id => src3d(id + '/m')) : [])].filter(u => !warmed.has(u)); // длинный рукав только на больших экранах: бережём трафик телефона
   for (let i = 0; i < 4; i++) (async () => { while (q.length && !signal.aborted) try { const u = q.shift(); await (await fetch(u, {priority:'low', signal})).blob(); warmed.add(u); } catch { return; } })(); }
 const wrap = a => ((a+180) % 360 + 360) % 360 - 180, spinTo = dir => { if (still) return; if (sp){ user += spin; spin = 0; } sp = {t: 0, h: 0, dir, extra: goal === null ? -wrap(auto+user) : 0}; }; // оборот всегда заканчивается лицом
 
