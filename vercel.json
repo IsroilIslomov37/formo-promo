@@ -1,0 +1,1 @@
+{"cleanUrls":true,"headers":[{"source":"/(fonts|kits)/(.*)","headers":[{"key":"Cache-Control","value":"public, max-age=604800"}]},{"source":"/(.*)","headers":[{"key":"X-Content-Type-Options","value":"nosniff"}]}]}

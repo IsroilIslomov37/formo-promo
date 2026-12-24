@@ -1,6 +1,6 @@
 # Formo promo
 
-Formo (ismli futbol formasi) uchun promo sahifa: https://isroilislomov37.github.io/formo-promo/
+Formo (ismli futbol formasi) uchun promo sahifa: https://formo-promo.vercel.app/
 
 Bitta `index.html`, build kerak emas: faylni brauzerda oching.
 
