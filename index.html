@@ -303,8 +303,9 @@ function frame(now){
   if (!gl3) return; const d = Math.min(devicePixelRatio, 2), cw = Math.round(w*d), ch = Math.round(h*d); if (view.width !== cw || view.height !== ch){ view.width = cw; view.height = ch; } gl3.draw(model, a, long ? 440 : 275);
 }
 select(0); requestAnimationFrame(frame);
-// остальные формы заранее кладём в кэш браузера, по одной, чтобы выбор был мгновенным
-if (gl3 && location.protocol !== 'file:' && !navigator.connection?.saveData) addEventListener('load', () => setTimeout(async () => { for (const [id] of KITS) try { await (await fetch(`kits/3d/${id}_h.js`, {priority:'low'})).blob(); } catch { return; } }, 2000));
+// остальные формы заранее кладём в кэш браузера, чтобы выбор был мгновенным (длинный рукав только на больших экранах: телефону бережём трафик)
+if (gl3 && location.protocol !== 'file:' && !navigator.connection?.saveData) addEventListener('load', () => setTimeout(() => { const q = [...KITS.map(k => k[0] + '_h'), ...(innerWidth > 900 ? [...LONG].map(id => id + '_m') : [])];
+  for (let i = 0; i < 4; i++) (async () => { while (q.length) try { await (await fetch(`kits/3d/${q.shift()}.js`, {priority:'low'})).blob(); } catch { return; } })(); }, 1500));
 
 // появление блоков и активный пункт меню
 if (!still){ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ io.unobserve(e.target); e.target.classList.add('in'); } }), {rootMargin:'0px 0px -8% 0px'});
