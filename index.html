@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Formo: ismli futbol formasi buyurtma, 18 ta jamoa</title>
+<meta name="description" content="Klub yoki terma jamoa formasini 3D ko'rinishda tanlang, orqasiga ismingiz va raqamingizni yozing. 18 ta jamoa, S–3XL, 1–2 kunda tayyor.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://isroilislomov37.github.io/formo-promo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Formo">
+<meta property="og:locale" content="uz_UZ">
+<meta property="og:url" content="https://isroilislomov37.github.io/formo-promo/">
+<meta property="og:title" content="Formo: ismli futbol formasi buyurtma, 18 ta jamoa">
+<meta property="og:description" content="Klub yoki terma jamoa formasini 3D ko'rinishda tanlang, orqasiga ismingiz va raqamingizni yozing. 18 ta jamoa, S–3XL, 1–2 kunda tayyor.">
+<meta property="og:image" content="https://isroilislomov37.github.io/formo-promo/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Formo: O'zbekiston terma jamoasi futbol formasi 3D ko'rinishda">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.formo.uz/#org","name":"Formo","url":"https://www.formo.uz/","logo":"https://isroilislomov37.github.io/formo-promo/icon.png","telephone":"+998705207878","sameAs":["https://www.instagram.com/formo.uz","https://t.me/formo_uz","https://play.google.com/store/apps/details?id=uz.zolvi.formo"]},{"@type":"WebPage","@id":"https://isroilislomov37.github.io/formo-promo/#page","url":"https://isroilislomov37.github.io/formo-promo/","name":"Formo: ismli futbol formasi buyurtma, 18 ta jamoa","description":"Klub yoki terma jamoa formasini 3D ko'rinishda tanlang, orqasiga ismingiz va raqamingizni yozing. 18 ta jamoa, S–3XL, 1–2 kunda tayyor.","inLanguage":"uz","primaryImageOfPage":"https://isroilislomov37.github.io/formo-promo/og.jpg","about":{"@id":"https://www.formo.uz/#org"},"publisher":{"@id":"https://www.formo.uz/#org"}},{"@type":"MobileApplication","name":"Formo – Ismli futbolka","operatingSystem":"ANDROID","applicationCategory":"ShoppingApplication","installUrl":"https://play.google.com/store/apps/details?id=uz.zolvi.formo","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://www.formo.uz/#org"}}]}</script>
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="fonts/sofia-i.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="kits/3d/uz_h.js" as="script">
+<style>
+@font-face{font-family:Sofia;font-style:italic;font-weight:900;font-display:swap;src:url(fonts/sofia-i.woff2) format("woff2")}
+@font-face{font-family:Sofia;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/sofia.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-weight:400 700;font-display:swap;src:url(fonts/manrope.woff2) format("woff2")}
+/* зарегистрированные цвета плавно перетекают при смене формы */
+@property --c{syntax:"<color>";inherits:true;initial-value:#23d6b8}
+@property --g{syntax:"<color>";inherits:true;initial-value:#0e4fb0}
+:root{--bg:#05070d;--ink:#f5f7fb;--mut:#aab2c4;--on:#05070d;--pad:clamp(20px,4.2vw,72px);transition:--c .8s,--g .8s;scroll-behavior:smooth;scroll-padding-top:0px;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.55 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--c);outline-offset:4px}
+h1,h2,.name{font-family:Sofia,Impact,sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;line-height:.86;letter-spacing:-.01em}
+h2{font-size:clamp(56px,8.4vw,136px)}
+h2 em,.word{color:var(--c)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+h2 em{font-style:inherit;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;background:var(--c);color:var(--on);font-weight:700;text-decoration:none;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%);transition:filter .2s,transform .2s}
+.btn:hover{filter:brightness(1.12)} .btn:active{transform:translateY(2px)}
+.btn.alt{background:#1a2030;color:var(--ink)}
+
+header{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px;padding:0 var(--pad);background:linear-gradient(color-mix(in oklab,var(--bg) 90%,transparent) 55%,transparent)}
+.logo{display:flex;align-items:center;gap:10px;font:italic 900 30px/1 Sofia,sans-serif;text-decoration:none}
+.logo svg{height:28px}
+nav{display:flex;gap:clamp(14px,2.2vw,32px);white-space:nowrap}
+nav a{font-size:15px;text-decoration:none;padding:8px 0;border-bottom:2px solid transparent;transition:border-color .2s}
+nav a:hover,nav a.on{border-color:var(--c)}
+.sw{display:flex;gap:20px;white-space:nowrap}
+.sw label{display:flex;align-items:center;gap:9px;font-size:15px;cursor:pointer;min-height:44px}
+.sw input{appearance:none;width:38px;height:22px;border-radius:11px;background:#2a3143;position:relative;cursor:pointer;transition:background .25s}
+.sw input::after{content:"";position:absolute;inset:3px auto 3px 3px;width:16px;border-radius:50%;background:#fff;transition:transform .25s}
+.sw input:checked{background:var(--c)} .sw input:checked::after{transform:translateX(16px);background:var(--on)}
+.sw input:disabled{opacity:.35;cursor:not-allowed}
+
+/* форма: одна на два экрана, переезжает из первого во второй */
+#duo{position:relative}
+#kit{position:absolute;left:0;top:0;z-index:3;cursor:grab;touch-action:pan-y;user-select:none;transition:filter .5s;will-change:transform}
+#kit:active{cursor:grabbing}
+#kit canvas,#kit img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.glow{position:absolute;inset:0;pointer-events:none;transition:opacity .6s}
+.dim .glow{opacity:.12} .dim #kit{filter:brightness(.62)}
+
+#hero{position:relative;height:100svh;min-height:640px;overflow:clip}
+#hero .glow{background:radial-gradient(48% 60% at 53% 46%,color-mix(in oklab,var(--g) 78%,transparent),transparent),radial-gradient(46% 8% at 53% 89%,color-mix(in oklab,var(--c) 42%,transparent),transparent)}
+.word{position:absolute;left:0;right:0;top:12svh;display:flex;justify-content:center;gap:var(--gap);font-size:min(31.5vw,76svh);line-height:.8;letter-spacing:-.02em;--gap:min(18vw,43svh)}
+.word span{padding:.04em .06em .02em 0;background:linear-gradient(var(--c) 35%,color-mix(in oklab,var(--c) 45%,#000));-webkit-background-clip:text;background-clip:text;color:transparent}
+#s1{position:absolute;left:53%;top:10svh;height:min(80svh,50vw);width:1px}
+.info{position:absolute;left:var(--pad);bottom:clamp(24px,5svh,52px);width:min(380px,32vw);z-index:4}
+.name{font-size:clamp(44px,5vw,80px);margin-bottom:12px}
+.info p+p,.info .lead{color:var(--ink);margin-bottom:22px}
+.pick{position:absolute;right:var(--pad);bottom:clamp(24px,5svh,52px);z-index:4;width:min(380px,30vw)}
+.thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;align-items:end}
+.thumbs button{padding:4px 2px 8px;border-bottom:3px solid transparent;opacity:.62;transition:opacity .2s,border-color .2s,transform .25s}
+.thumbs button:hover{opacity:1} .thumbs button[aria-pressed=true]{opacity:1;border-color:var(--c);transform:translateY(-4px)}
+.thumbs img{width:100%;height:auto}
+.step{display:flex;align-items:center;gap:14px;margin-top:14px;font-variant-numeric:tabular-nums;font-weight:700}
+.step button{width:46px;height:46px;border-radius:50%;background:#1a2030;font-size:20px;transition:background .2s,color .2s} .step button:hover{background:var(--c);color:var(--on)}
+.bar{flex:1;height:3px;background:#2a3143}.bar i{display:block;height:100%;background:var(--c);transition:width .4s}
+#turn{position:absolute;left:53%;bottom:clamp(16px,3svh,32px);transform:translateX(-50%);z-index:4;min-height:44px;padding:0 16px;font-weight:700;font-size:15px}
+#turn:hover{color:var(--c)}
+
+#haqida{position:relative;min-height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:110px var(--pad) 90px;gap:4vw}
+#haqida .glow{background:radial-gradient(38% 49% at 25% 50%,color-mix(in oklab,var(--g) 70%,transparent),transparent)}
+#s2{justify-self:center;height:min(78svh,820px);width:1px}
+.text{position:relative;z-index:4;max-width:620px}
+.text>p{margin:24px 0 26px;font-size:18px;max-width:52ch}
+.you{display:grid;grid-template-columns:1.7fr 1fr;gap:12px}
+.you label{font-size:15px;font-weight:700}
+.you input{display:block;width:100%;height:58px;margin-top:6px;padding:0 16px;background:#141a29;border:2px solid transparent;font:italic 900 32px/1 Sofia,sans-serif;text-transform:uppercase;outline:0;border-radius:0}
+.you input:focus{border-color:var(--c)}
+.facts{display:flex;flex-wrap:wrap;gap:16px 44px;margin:30px 0}
+.facts dd{font:italic 900 46px/1 Sofia,sans-serif}.facts dt{font-size:15px;color:var(--mut)}
+.facts div{display:flex;flex-direction:column-reverse}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+
+#formalar{padding:104px var(--pad) 120px;text-align:center;background:#070a12}
+#formalar h2 em{display:inline}
+.all{display:grid;grid-template-columns:repeat(9,1fr);gap:22px 8px;margin:44px 0 40px}
+.all button{padding:10px 4px 14px;border-bottom:3px solid transparent;transition:background .3s,border-color .3s}
+.all img{width:min(100%,108px);height:auto;margin:0 auto 12px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.all b{display:grid;place-items:center;min-height:2em;font:italic 900 24px/1 Sofia,sans-serif;text-transform:uppercase}
+.all button:hover img{transform:translateY(-8px)}
+.all button[aria-pressed=true]{border-color:var(--c);background:color-mix(in oklab,var(--g) 34%,transparent)}
+.all button[aria-pressed=true] img{transform:rotate(-6deg) scale(1.08)}
+.go{display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap}
+.go .name{margin:0;font-size:44px}
+
+#taqqoslash{padding:130px var(--pad)}
+#taqqoslash h2 em{display:inline}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,28px);margin-top:64px}
+.vs article{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:end;gap:2vw;background:#0c111d;padding:40px clamp(20px,3vw,48px) 0;overflow:clip;min-height:600px}
+.vs figure{align-self:start;height:560px;display:flex;justify-content:center}
+.vs img{height:auto;max-width:none;align-self:start}
+.vs .a img{width:230px}.vs .b img{width:281px;margin-top:-48px} /* одинаковый масштаб: 720 и 880 px исходника, плечи на одной линии */
+.vs h3{font:italic 900 clamp(36px,3.6vw,56px)/.9 Sofia,sans-serif;text-transform:uppercase;margin-bottom:20px}
+.vs dl{display:grid;gap:14px;padding-bottom:44px}.vs dt{font-size:15px;color:var(--mut)}.vs dd{font-weight:700;font-size:18px;line-height:1.35}
+.none{opacity:.16;filter:grayscale(1)}
+
+footer{position:relative;overflow:clip;padding:130px var(--pad) 0;background:color-mix(in oklab,var(--g) 38%,var(--bg))}
+.trio{position:absolute;right:2vw;bottom:-6%;display:flex;height:84%;pointer-events:none}.trio img{height:100%;width:auto;margin-left:-7.5vw}.trio img:nth-child(2){z-index:1;margin-top:3%}
+footer>:not(.trio){position:relative;z-index:2}
+footer .lead{max-width:46ch;margin:26px 0 30px;font-size:18px}
+.end{display:flex;flex-wrap:wrap;gap:10px 32px;margin:90px calc(var(--pad)*-1) 0;padding:24px var(--pad);background:var(--bg);font-size:15px}.end a{text-decoration:none}.end a:hover{color:var(--c)}
+.end span{margin-left:auto}
+
+.in{animation:in .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateY(28px)}}
+
+@media (max-width:1100px){.trio{display:none}.all{grid-template-columns:repeat(6,1fr)}.vs{grid-template-columns:1fr}}
+@media (max-width:900px){
+  nav{display:none}.sw{gap:14px}.sw label{font-size:14px}header{height:64px}
+  #hero{height:auto;min-height:0;padding-bottom:32px;display:flex;flex-direction:column}#turn{order:1}.info{order:2}.pick{order:3}
+  .word{position:relative;top:0;margin-top:78px;font-size:41.5vw;--gap:0px;letter-spacing:-.02em}
+  #s1{left:50%;top:146px;height:min(47svh,460px)}
+  #turn{position:relative;left:auto;bottom:auto;display:block;transform:none;margin:calc(min(47svh,460px) - 33vw + 70px) auto 4px}
+  .info,.pick{position:relative;inset:auto;width:auto;margin:0 var(--pad)}.pick{margin-top:30px}.info .lead{font-size:16px;line-height:1.45;margin-bottom:16px}.name{margin-bottom:8px}
+  #hero .glow{background:radial-gradient(80% 34% at 50% 34%,color-mix(in oklab,var(--g) 80%,transparent),transparent)}
+  #haqida{grid-template-columns:1fr;padding:60px var(--pad) 70px;gap:28px}#s2{height:min(56svh,480px)}
+  #haqida .glow{background:radial-gradient(80% 32% at 50% 25%,color-mix(in oklab,var(--g) 75%,transparent),transparent)}
+  .facts{gap:16px 30px}.facts dd{font-size:38px}.acts .btn{flex:1 1 100%}
+  #formalar,#taqqoslash,footer{padding-top:84px;padding-bottom:72px}footer{padding-bottom:0}
+  #formalar h2 em{display:block}.all{grid-template-columns:repeat(3,1fr);gap:22px 6px;margin:40px 0}.all b{font-size:21px}
+  .vs{margin-top:40px}.vs article{min-height:0;padding:28px 18px 0}.vs figure{height:360px}.vs .a img{width:150px}.vs .b img{width:183px}
+  #taqqoslash h2 em{display:block}.vs .b img{margin-top:-31px}.end{margin-top:60px}.end span{margin-left:0;width:100%}
+}
+@media (prefers-reduced-motion:reduce){:root{scroll-behavior:auto;transition:none}.in{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#top"><svg viewBox="0 0 345 332" aria-hidden="true"><path d="M70 0h240l-68 70H70v50h180l-70 72H70v68L0 332V70Z" fill="#f3f4f8"/><path d="M310 0h35l-68 70h-35Z" fill="#d9a04a"/></svg>Formo</a>
+  <nav aria-label="Asosiy"><a href="#top">Bosh sahifa</a><a href="#haqida">Forma haqida</a><a href="#formalar">Formalar</a><a href="#taqqoslash">Taqqoslash</a></nav>
+  <div class="sw"><label><input type="checkbox" role="switch" id="long">Uzun yeng</label><label><input type="checkbox" role="switch" id="light" checked>Chiroq</label></div>
+</header>
+
+<main>
+<div id="duo">
+  <section id="hero">
+    <span id="top"></span><div class="glow"></div>
+    <h1 class="word"><span class="sr">Formo: ismli futbol formasi, 18 ta klub va terma jamoa</span><span aria-hidden="true">for</span><span aria-hidden="true">mo</span></h1>
+    <div id="s1"></div>
+    <div class="info"><p class="name" data-name>O'zbekiston</p><p class="lead">Klub yoki terma jamoa formasi sizning ismingiz va raqamingiz bilan. 1–2 kunda tayyor.</p><a class="btn" href="#formalar">Formani tanlash</a></div>
+    <button id="turn" type="button">360° aylantirish</button>
+    <div class="pick"><div class="thumbs"></div><div class="step"><button type="button" id="prev" aria-label="Oldingi forma">←</button><span id="n"></span><div class="bar"><i></i></div><span id="of"></span><button type="button" id="next" aria-label="Keyingi forma">→</button></div></div>
+  </section>
+
+  <section id="haqida">
+    <div class="glow"></div><div id="s2"></div>
+    <div class="text">
+      <h2><span id="l1">O'zbekiston</span> <em id="l2">formasi</em></h2>
+      <p id="desc">Futbolka va shortik. Ism va raqamingizni yozing: ularni orqa tomonga bosamiz, bosma ko'chmaydi.</p>
+      <div class="you"><label>Ism<input id="nm" maxlength="12" value="BEK" autocomplete="off" spellcheck="false"></label><label>Raqam<input id="no" maxlength="2" value="10" inputmode="numeric" autocomplete="off"></label></div>
+      <dl class="facts"><div><dt>kunda tayyor</dt><dd>1–2</dd></div><div><dt>o'lchamlar</dt><dd>S–3XL</dd></div></dl>
+      <div class="acts"><a class="btn" href="https://play.google.com/store/apps/details?id=uz.zolvi.formo">Google Play'dan yuklab olish</a><a class="btn alt" href="https://t.me/formo_uz">Telegramda yozish</a></div>
+    </div>
+  </section>
+  <div id="kit" role="img"></div>
+</div>
+
+<section id="formalar">
+  <h2>O'z formangni <em>tanla</em></h2>
+  <div class="all">
+    <button type="button" data-i="0" aria-pressed="true"><img src="kits/uz_t.webp" width="236" height="360" alt="O'zbekiston futbol formasi" loading="lazy"><b>O'zbekiston</b></button>
+    <button type="button" data-i="1" aria-pressed="false"><img src="kits/fcb_t.webp" width="236" height="360" alt="Barselona futbol formasi" loading="lazy"><b>Barselona</b></button>
+    <button type="button" data-i="2" aria-pressed="false"><img src="kits/mu_t.webp" width="236" height="360" alt="Manchester Yunayted futbol formasi" loading="lazy"><b>Manchester Yunayted</b></button>
+    <button type="button" data-i="3" aria-pressed="false"><img src="kits/rm_t.webp" width="236" height="360" alt="Real Madrid futbol formasi" loading="lazy"><b>Real Madrid</b></button>
+    <button type="button" data-i="4" aria-pressed="false"><img src="kits/ar_t.webp" width="236" height="360" alt="Argentina futbol formasi" loading="lazy"><b>Argentina</b></button>
+    <button type="button" data-i="5" aria-pressed="false"><img src="kits/psg_t.webp" width="236" height="360" alt="PSJ futbol formasi" loading="lazy"><b>PSJ</b></button>
+    <button type="button" data-i="6" aria-pressed="false"><img src="kits/mci_t.webp" width="236" height="360" alt="Manchester Siti futbol formasi" loading="lazy"><b>Manchester Siti</b></button>
+    <button type="button" data-i="7" aria-pressed="false"><img src="kits/lfc_t.webp" width="236" height="360" alt="Liverpul futbol formasi" loading="lazy"><b>Liverpul</b></button>
+    <button type="button" data-i="8" aria-pressed="false"><img src="kits/ars_t.webp" width="236" height="360" alt="Arsenal futbol formasi" loading="lazy"><b>Arsenal</b></button>
+    <button type="button" data-i="9" aria-pressed="false"><img src="kits/che_t.webp" width="236" height="360" alt="Chelsi futbol formasi" loading="lazy"><b>Chelsi</b></button>
+    <button type="button" data-i="10" aria-pressed="false"><img src="kits/juv_t.webp" width="236" height="360" alt="Yuventus futbol formasi" loading="lazy"><b>Yuventus</b></button>
+    <button type="button" data-i="11" aria-pressed="false"><img src="kits/rom_t.webp" width="236" height="360" alt="Roma futbol formasi" loading="lazy"><b>Roma</b></button>
+    <button type="button" data-i="12" aria-pressed="false"><img src="kits/atm_t.webp" width="236" height="360" alt="Atletiko Madrid futbol formasi" loading="lazy"><b>Atletiko Madrid</b></button>
+    <button type="button" data-i="13" aria-pressed="false"><img src="kits/es_t.webp" width="236" height="360" alt="Ispaniya futbol formasi" loading="lazy"><b>Ispaniya</b></button>
+    <button type="button" data-i="14" aria-pressed="false"><img src="kits/fr_t.webp" width="236" height="360" alt="Fransiya futbol formasi" loading="lazy"><b>Fransiya</b></button>
+    <button type="button" data-i="15" aria-pressed="false"><img src="kits/en_t.webp" width="236" height="360" alt="Angliya futbol formasi" loading="lazy"><b>Angliya</b></button>
+    <button type="button" data-i="16" aria-pressed="false"><img src="kits/pt_t.webp" width="236" height="360" alt="Portugaliya futbol formasi" loading="lazy"><b>Portugaliya</b></button>
+    <button type="button" data-i="17" aria-pressed="false"><img src="kits/de_t.webp" width="236" height="360" alt="Germaniya futbol formasi" loading="lazy"><b>Germaniya</b></button>
+  </div>
+  <div class="go"><p class="name" data-name>O'zbekiston</p><a class="btn" href="#haqida">Forma haqida</a></div>
+</section>
+
+<section id="taqqoslash">
+  <h2>Yozgi yoki <em>qishki</em></h2>
+  <div class="vs">
+    <article class="a"><figure><img id="va" src="kits/uz_h0.webp" width="720" height="1100" loading="lazy" alt="O'zbekiston, yozgi komplekt"></figure><div><h3>Yozgi komplekt</h3><dl><div><dt>Tarkibi</dt><dd>Futbolka va shortik</dd></div><div><dt>Jamoalar</dt><dd>18 tasining hammasi</dd></div></dl></div></article>
+    <article class="b"><figure><img id="vb" src="kits/uz_m0.webp" width="600" height="1322" loading="lazy" alt="O'zbekiston, qishki komplekt"></figure><div><h3>Qishki komplekt</h3><dl><div><dt>Tarkibi</dt><dd>Uzun yengli futbolka va shalvar</dd></div><div><dt>Jamoalar</dt><dd id="has">12 ta jamoada bor, O'zbekiston ham</dd></div></dl></div></article>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="trio" aria-hidden="true"><img src="kits/uz_h1.webp" width="720" height="1100" loading="lazy" alt=""><img src="kits/uz_h0.webp" width="720" height="1100" loading="lazy" alt=""><img src="kits/uz_h7.webp" width="720" height="1100" loading="lazy" alt=""></div>
+  <h2>Jamoangiz <em>tayyormi?</em></h2>
+  <p class="lead">Formangizni Formo ilovasida yarating yoki Telegram orqali buyurtma bering. App Store versiyasi tez orada.</p>
+  <div class="acts"><a class="btn" href="https://play.google.com/store/apps/details?id=uz.zolvi.formo">Google Play'dan yuklab olish</a><a class="btn alt" href="https://t.me/formo_uz">Telegramda yozish</a></div>
+  <div class="end"><a href="tel:+998705207878">+998 70 520 78 78</a><a href="https://www.instagram.com/formo.uz">Instagram</a><a href="https://formo.uz/offer/">Ommaviy oferta</a><a href="https://formo.uz/privacy/">Maxfiylik siyosati</a><span>© 2026 Formo</span></div>
+</footer>
+
+<script src="kit3d.js"></script>
+<script>
+// id, название, цвет слова и кнопок, цвет света, цвет надписи на спине, её обводка (надписи как в конструкторе formo.uz)
+const KITS = [
+  ['uz',"O'zbekiston",'#23d6b8','#0e4fb0','#fff'],['fcb','Barselona','#ffc62e','#1f3f9e','#f2c12e'],['mu','Manchester Yunayted','#ff4a3d','#8c1016','#fff'],
+  ['rm','Real Madrid','#f1ead6','#6a6f86','#1b2450','#c9a13b'],['ar','Argentina','#8ccdfa','#27699f','#111318'],['psg','PSJ','#ff3d55','#1c2f78','#fff','#d6202f'],
+  ['mci','Manchester Siti','#83cbf8','#255f92','#1b2450'],['lfc','Liverpul','#ff4257','#7c0c1b','#fff'],['ars','Arsenal','#ff4038','#8a0a10','#fff','#1b2450'],
+  ['che','Chelsi','#5c93ff','#0b3fa3','#fff','#034694'],['juv','Yuventus','#f4f4f4','#565b66','#fff','#111318'],['rom','Roma','#ffb52e','#8a1d2d','#f7b731','#8e1f2f'],
+  ['atm','Atletiko Madrid','#ff5a47','#233a8c','#fff','#cb3524'],['es','Ispaniya','#ffc93f','#a81320','#f6c23e'],['fr','Fransiya','#6d8bff','#22357f','#fff'],
+  ['en','Angliya','#e4ebff','#4a5a8f','#1b2450'],['pt','Portugaliya','#ff4659','#0c6a3d','#f3c74a'],['de','Germaniya','#ffd21f','#5a5d66','#111318']];
+const LONG = new Set(['ar','de','en','es','fcb','fr','mci','mu','psg','pt','rm','uz']); // есть кадры с длинным рукавом
+const $ = id => document.getElementById(id), root = document.documentElement, still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const src = (id, f) => `kits/${id}_${f}.webp`, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b-a)*t, ease = t => t*t*(3-2*t);
+let cur = -1, model = null, want = '', auto = -24, vel = 0, spin = 0, user = 0, goal = null, drag = null, idleAt = 0, sp = null, last = 0;
+
+// ---------- 3D-модель ----------
+const kit = $('kit'), view = document.createElement('canvas'); let gl3 = null; try { gl3 = kit3d(view); } catch (e) { console.error(e); }
+const flat = () => { gl3 = null; const im = new Image(); im.src = src(KITS[cur][0], 'h0'); im.alt = ''; kit.replaceChildren(im); }; // нет WebGL: обычное фото
+view.addEventListener('webglcontextlost', flat); if (gl3) kit.append(view);
+const cache = new Map(), keyOf = i => `${KITS[i][0]}/${$('long').checked && LONG.has(KITS[i][0]) ? 'm' : 'h'}`;
+const load = key => { let p = cache.get(key); if (p) cache.delete(key); else (p = gl3.load(key)).catch(() => cache.delete(key)); cache.set(key, p); // сеть моргнула: в следующий раз пробуем снова
+  for (const [k, q] of cache) { if (cache.size <= 8) break; if (k !== want && k !== key){ cache.delete(k); q.then(m => m !== model && gl3?.free(m), () => {}); } } return p; };
+async function dress(turn){
+  if (!gl3) return flat(); const key = want = keyOf(cur); let next; try { next = await load(key); } catch { return; } if (want !== key || !gl3) return; // пока грузилось, выбрали другую
+  const put = () => { if (want !== key) return; model = next; model.long = key.endsWith('m'); paint(); measure(); };
+  if (!model || still || !turn) put(); else { spinTo(turn); setTimeout(put, 420); } // подмена на самой быстрой части оборота
+  for (const d of [1, KITS.length-1]) load(keyOf((cur+d) % KITS.length)).catch(() => {}); // соседние заранее
+}
+const wrap = a => ((a+180) % 360 + 360) % 360 - 180, spinTo = dir => { if (still) return; if (sp) auto += sp.extra; sp = {t0: performance.now(), dir, extra: goal === null ? -wrap(auto) : 0}; }; // оборот всегда заканчивается лицом
+
+// ---------- выбор формы ----------
+const lum = h => { const [r,g,b] = [1,3,5].map(i => (parseInt(h.slice(i,i+2),16)/255)**2.2); return .2126*r + .7152*g + .0722*b; };
+function select(i, dir = 1){
+  i = (i + KITS.length) % KITS.length; if (i === cur) return; const first = cur < 0; cur = i; const [id, name, c, g] = KITS[i], has = LONG.has(id);
+  const st = root.style; st.setProperty('--c', c); st.setProperty('--g', g); st.setProperty('--on', lum(c) > .18 ? '#05070d' : '#fff');
+  document.querySelectorAll('[data-name]').forEach(e => e.textContent = name); const w = name.split(' '); $('l1').textContent = w[0]; $('l2').textContent = w[1] || 'formasi';
+  $('n').textContent = String(i+1).padStart(2,'0'); $('of').textContent = KITS.length; document.querySelector('.bar i').style.width = (i+1)/KITS.length*100 + '%';
+  const s = clamp(i-2, 0, KITS.length-5); document.querySelector('.thumbs').innerHTML = KITS.slice(s, s+5).map((k,j) => `<button type="button" data-i="${s+j}" aria-pressed="${s+j===i}" aria-label="${k[1]}"><img src="${src(k[0],'t')}" width="236" height="360" alt=""></button>`).join('');
+  document.querySelectorAll('.all button').forEach((b,j) => b.setAttribute('aria-pressed', j===i));
+  $('long').disabled = !has; $('kit').setAttribute('aria-label', `${name} formasi`); $('va').src = src(id,'h0'); $('va').alt = `${name}, yozgi komplekt`;
+  $('vb').src = src(has ? id : 'uz','m0'); $('vb').className = has ? '' : 'none'; $('vb').alt = has ? `${name}, qishki komplekt` : ''; $('has').textContent = has ? `${LONG.size} ta jamoada bor, ${name} ham` : `${LONG.size} ta jamoada bor, ${name} hali yo'q`;
+  [1,0,7].forEach((f,j) => document.querySelectorAll('.trio img')[j].src = src(id,'h'+f)); words(); dress(first ? 0 : dir);
+}
+const words = () => { const l = $('long').checked && LONG.has(KITS[cur][0]); $('desc').textContent = `${l ? 'Uzun yengli futbolka va shalvar' : 'Futbolka va shortik'}. Ism va raqamingizni yozing: ularni orqa tomonga bosamiz, bosma ko'chmaydi.`; };
+function paint(){ // имя и номер рисуем в картинку, она лежит на ткани спины
+  if (!model || !gl3) return; const n = $('nm').value.trim().toUpperCase(), [,,,, ink, line] = KITS[cur], c = document.createElement('canvas'), x = c.getContext('2d'), u = model.long ? 440 : 275, k = model.S*1.5; c.width = model.WF*2*k; c.height = model.TH*1.5;
+  x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = ink; x.strokeStyle = line || ink; x.lineJoin = 'round'; x.lineWidth = u*.006*k;
+  const put = (t, y, size, ls) => { x.font = `800 ${size*u*k}px Sofia, sans-serif`; x.letterSpacing = ls*size*u*k + 'px'; if (line) x.strokeText(t, c.width/2, y*u*k); x.fillText(t, c.width/2, y*u*k); };
+  const l = model.long; put(n, l ? .169 : .162, (l ? .034 : .054)*Math.min(1, 7.5/(n.length || 1)), .04); put($('no').value, l ? .256 : .305, l ? .14 : .24, 0); gl3.print(c); }
+document.fonts.load('800 40px Sofia').then(paint);
+document.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) select(+b.dataset.i, +b.dataset.i < cur ? -1 : 1); });
+$('prev').onclick = () => select(cur-1, -1); $('next').onclick = () => select(cur+1, 1); $('turn').onclick = () => spinTo(1);
+$('long').onchange = () => { words(); dress(1); }; $('light').onchange = e => document.body.classList.toggle('dim', !e.target.checked);
+$('no').oninput = e => { e.target.value = e.target.value.replace(/\D/g,''); user = 0; paint(); }; $('nm').oninput = () => { user = 0; paint(); };
+
+// ---------- движение ----------
+let A, B, seen = true; // места формы на первом и втором экране, в координатах #duo
+function measure(){ const o = $('duo').getBoundingClientRect(), at = e => { const r = e.getBoundingClientRect(); return {x:r.left-o.left, y:r.top-o.top+r.height/2, h:r.height}; }; A = at($('s1')); B = at($('s2')); B.top = $('haqida').offsetTop; }
+addEventListener('resize', measure); document.fonts.ready.then(measure); new IntersectionObserver(e => seen = e[0].isIntersecting).observe($('duo'));
+kit.onpointerdown = e => { drag = e.clientX; vel = 0; kit.setPointerCapture(e.pointerId); };
+kit.onpointermove = e => { if (drag === null) return; const d = (drag-e.clientX)*.55; user += d; vel = vel*.7 + d*18*.3; drag = e.clientX; idleAt = performance.now() + 2500; };
+kit.onpointerup = kit.onpointercancel = () => { drag = null; vel = clamp(vel, -700, 700); }; // отпустили: крутится дальше по инерции
+function frame(now){
+  requestAnimationFrame(frame); const dt = Math.min(.05, (now-last)/1000); last = now; if (!seen || !A || (gl3 && !model)) return;
+  const r = clamp(scrollY/B.top, 0, 1), phone = innerWidth <= 900, p = phone ? +(r > .5) : ease(r), long = model?.long, h = mix(A.h, B.h, p)*(long ? 1.13 : 1), w = h*(long ? 600/1322 : 720/1100);
+  if (p < .001) goal = null; else goal ??= 180 + 360*Math.round((auto+user-170)/360); // едем ко второму экрану: ближайший поворот спиной
+  if (sp){ const t = (now-sp.t0)/1000; spin = t < 1 ? ease(t)*(360*sp.dir + sp.extra) : 0; if (t >= 1){ auto += sp.extra; sp = null; vel = 0; } }
+  else if (goal === null){ auto += user; user = 0; if (drag === null && !still){ vel += (22-vel)*(1-Math.exp(-dt*1.1)); auto += vel*dt; } } // первый экран: сама плавно крутится
+  else if (drag === null && now > idleAt && user){ const to = Math.round(user/360)*360; user += (to-user)*(1-Math.exp(-dt*3.5)); if (Math.abs(to-user) < .05) user = 0; } // второй: возвращается спиной
+  const a = mix(auto, goal ?? auto, p) + user + spin + (still || drag !== null ? 0 : Math.sin(now/1700)*9*p);
+  kit.style.opacity = phone ? clamp(Math.abs(r-.5)*5, 0, 1) : 1; kit.style.width = w + 'px'; kit.style.height = h + 'px'; kit.style.transform = `translate(${mix(A.x,B.x,p)-w/2}px,${mix(A.y,B.y,p)-h/2 + (still ? 0 : Math.sin(now/1300)*5)}px) rotate(${mix(5,-4,p)}deg)`;
+  if (!gl3) return; const d = Math.min(devicePixelRatio, 2), cw = Math.round(w*d), ch = Math.round(h*d); if (view.width !== cw || view.height !== ch){ view.width = cw; view.height = ch; } gl3.draw(model, a, long ? 440 : 275);
+}
+select(0); requestAnimationFrame(frame);
+
+// появление блоков и активный пункт меню
+if (!still){ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ io.unobserve(e.target); e.target.classList.add('in'); } }), {rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.text>*,#formalar h2,.all button,.go,#taqqoslash h2,.vs article,footer h2,footer .lead,footer .acts').forEach((e,i) => { e.style.animationDelay = (i%9)*45 + 'ms'; io.observe(e); }); }
+const nav = [...document.querySelectorAll('nav a')], spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) nav.forEach(a => a.classList.toggle('on', a.hash === '#' + (e.target.id === 'hero' ? 'top' : e.target.id))); }), {rootMargin:'-50% 0px -50% 0px'});
+document.querySelectorAll('main section').forEach(s => spy.observe(s));
+</script>
+</body>
+</html>

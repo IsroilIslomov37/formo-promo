@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://isroilislomov37.github.io/formo-promo/sitemap.xml
