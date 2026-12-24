@@ -24,7 +24,7 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preload" href="fonts/sofia-i.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="kits/3d/uz_h.js" as="script">
+<link rel="preload" href="kits/3d/uz_h.js" as="script" fetchpriority="low">
 <style>
 @font-face{font-family:Sofia;font-style:italic;font-weight:900;font-display:swap;src:url(fonts/sofia-i.woff2) format("woff2")}
 @font-face{font-family:Sofia;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/sofia.woff2) format("woff2")}
@@ -255,7 +255,7 @@ async function dress(turn){
   if (!gl3) return flat(); const key = want = keyOf(cur); let next; try { next = await load(key); } catch { return; } if (want !== key || !gl3) return; // пока грузилось, выбрали другую
   const put = () => { if (want !== key) return; model = next; model.long = key.endsWith('m'); paint(); measure(); };
   if (!model || still || !turn) put(); else { spinTo(turn); setTimeout(put, 420); } // подмена на самой быстрой части оборота
-  for (const d of [1, KITS.length-1]) load(keyOf((cur+d) % KITS.length)).catch(() => {}); // соседние заранее
+  setTimeout(() => { if (want === key && gl3) for (const d of [1, KITS.length-1]) load(keyOf((cur+d) % KITS.length)).catch(() => {}); }, 1500); // соседние заранее, но не в ущерб первому экрану
 }
 const wrap = a => ((a+180) % 360 + 360) % 360 - 180, spinTo = dir => { if (still) return; if (sp) auto += sp.extra; sp = {t0: performance.now(), dir, extra: goal === null ? -wrap(auto) : 0}; }; // оборот всегда заканчивается лицом
 
@@ -266,7 +266,7 @@ function select(i, dir = 1){
   const st = root.style; st.setProperty('--c', c); st.setProperty('--g', g); st.setProperty('--on', lum(c) > .18 ? '#05070d' : '#fff');
   document.querySelectorAll('[data-name]').forEach(e => e.textContent = name); const w = name.split(' '); $('l1').textContent = w[0]; $('l2').textContent = w[1] || 'formasi';
   $('n').textContent = String(i+1).padStart(2,'0'); $('of').textContent = KITS.length; document.querySelector('.bar i').style.width = (i+1)/KITS.length*100 + '%';
-  const s = clamp(i-2, 0, KITS.length-5); document.querySelector('.thumbs').innerHTML = KITS.slice(s, s+5).map((k,j) => `<button type="button" data-i="${s+j}" aria-pressed="${s+j===i}" aria-label="${k[1]}"><img src="${src(k[0],'t')}" width="236" height="360" alt=""></button>`).join('');
+  const s = clamp(i-2, 0, KITS.length-5); document.querySelector('.thumbs').innerHTML = KITS.slice(s, s+5).map((k,j) => `<button type="button" data-i="${s+j}" aria-pressed="${s+j===i}" aria-label="${k[1]}"><img src="${src(k[0],'t')}" width="236" height="360" fetchpriority="low" alt=""></button>`).join('');
   document.querySelectorAll('.all button').forEach((b,j) => b.setAttribute('aria-pressed', j===i));
   $('long').disabled = !has; $('kit').setAttribute('aria-label', `${name} formasi`); $('va').src = src(id,'h0'); $('va').alt = `${name}, yozgi komplekt`;
   $('vb').src = src(has ? id : 'uz','m0'); $('vb').className = has ? '' : 'none'; $('vb').alt = has ? `${name}, qishki komplekt` : ''; $('has').textContent = has ? `${LONG.size} ta jamoada bor, ${name} ham` : `${LONG.size} ta jamoada bor, ${name} hali yo'q`;
