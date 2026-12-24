@@ -23,7 +23,7 @@ function kit3d(canvas){
   const bytes = async b => new DataView(await new Response(new Blob([Uint8Array.from(atob(b), c => c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
   return {
     async load(key){
-      const [m, mesh, b64] = await new Promise((ok, no) => { wait3d[key] = ok; const s = document.createElement('script'); s.src = `kits/3d/${key.replace('/','_')}.js`; s.onerror = no; s.onload = () => s.remove(); document.head.append(s); });
+      const [m, mesh, b64] = await new Promise((ok, no) => { wait3d[key] = ok; const s = document.createElement('script'); s.src = `kits/3d/${key.replace('/','_')}.js`; s.fetchPriority = 'high'; s.onerror = no; s.onload = () => s.remove(); document.head.append(s); });
       const im = new Image(); im.src = 'data:image/webp;base64,' + b64; const [d] = await Promise.all([bytes(mesh), im.decode()]), {n, t} = m, pos = new Float32Array(n*3), nor = new Float32Array(n*3), idx = new Uint16Array(t); let o = 0;
       for (let q = 0; q < 3; q++) for (let i = 0, a = 0; i < n; i++, o += 2) pos[i*3+q] = (a += d.getInt16(o, true))/64;
       const w = new Uint8Array(n*4); for (let q = 0; q < 4; q++) for (let i = 0; i < n; i++) w[i*4+q] = d.getUint8(o++);
