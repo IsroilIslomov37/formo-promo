@@ -252,7 +252,7 @@ const cache = new Map(), keyOf = i => `${KITS[i][0]}/${$('long').checked && LONG
 const load = key => { let p = cache.get(key); if (p) cache.delete(key); else (p = gl3.load(key)).catch(() => cache.delete(key)); cache.set(key, p); // сеть моргнула: в следующий раз пробуем снова
   for (const [k, q] of cache) { if (cache.size <= 8) break; if (k !== want && k !== key){ cache.delete(k); q.then(m => m !== model && gl3?.free(m), () => {}); } } return p; };
 async function dress(turn){
-  if (!gl3) return flat(); const key = want = keyOf(cur), t0 = performance.now(), go = model && !still && turn; if (go) spinTo(turn); let next; // оборот начинается сразу, даже если форма ещё качается try { next = await load(key); } catch { return; } if (want !== key || !gl3) return; // пока грузилось, выбрали другую
+  if (!gl3) return flat(); const key = want = keyOf(cur), t0 = performance.now(), go = model && !still && turn; if (go) spinTo(turn); let next; /* оборот начинается сразу, даже если форма ещё качается */ try { next = await load(key); } catch { return; } if (want !== key || !gl3) return; // пока грузилось, выбрали другую
   const put = () => { if (want !== key) return; model = next; model.long = key.endsWith('m'); paint(); measure(); };
   const left = 420 - (performance.now()-t0); if (!go) put(); else { if (left < 0) spinTo(turn); setTimeout(put, left < 0 ? 420 : left); } // подмена на самой быстрой части оборота
   setTimeout(() => { if (want === key && gl3) for (const d of [1, KITS.length-1]) load(keyOf((cur+d) % KITS.length)).catch(() => {}); }, 1500); // соседние заранее, но не в ущерб первому экрану
